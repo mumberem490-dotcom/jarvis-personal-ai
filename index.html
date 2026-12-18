@@ -1,13 +1,219 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f"><title>J.A.R.V.I.S. — Personal AI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060b14">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Jervi</title>
 <style>
-:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2d;--line:#1d3550;--cyan:#55d9ff;--muted:#8ba5bd;--white:#eaf7ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123c58 0,transparent 55%),var(--bg);color:var(--white);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}.wrap{max-width:900px;margin:auto;padding:22px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.orb{width:44px;height:44px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 22px #31cfff55;color:var(--cyan);font-weight:800}.brand h1{font-size:18px;letter-spacing:2px;margin:0}.brand small{color:var(--muted);letter-spacing:1px}.status{font-size:12px;color:#8df0c1;border:1px solid #28634f;padding:6px 10px;border-radius:99px}.hero{padding:34px 0 22px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px}.hero h2{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.tile,.chat{background:linear-gradient(145deg,#10243a,#0a1727);border:1px solid var(--line);border-radius:16px;padding:16px}.tile strong{display:block;margin:8px 0 4px}.tile p{color:var(--muted);font-size:13px;margin:0}.tile .ico{font-size:22px;color:var(--cyan)}.chat{margin-top:18px}.chat h3{margin:0 0 6px}.chat p{color:var(--muted);font-size:13px}.messages{min-height:90px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;color:#cfe5f4;font-size:14px}.msg{margin:0 0 10px}.msg b{color:var(--cyan)}.controls{display:flex;gap:8px}.controls input{min-width:0;flex:1;background:#06101c;border:1px solid #29445e;border-radius:10px;padding:13px;color:white;font:inherit}.controls button{border:0;border-radius:10px;background:var(--cyan);color:#04101a;font-weight:800;padding:0 17px}.hint{font-size:12px!important;color:#718ba3!important;margin-top:12px}.footer{text-align:center;color:#668199;font-size:12px;margin-top:22px}@media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{padding:16px 13px}.top{align-items:flex-start}}
-</style></head>
-<body><main class="wrap"><header class="top"><div class="brand"><div class="orb">J</div><div><h1>J.A.R.V.I.S.</h1><small>PERSONAL AI ASSISTANT</small></div></div><span class="status">● SYSTEM ONLINE</span></header>
-<section class="hero"><div class="eyebrow">YOUR PERSONAL INTELLIGENCE SYSTEM</div><h2>Good day. I'm ready<br>when you are.</h2><p>This is the first J.A.R.V.I.S. interface. The chat below is a local demo; connecting a real AI brain and voice will be the next development stages.</p></section>
-<section class="grid"><article class="tile"><div class="ico">◈</div><strong>AI Assistant</strong><p>Chat interface ready for an AI connection.</p></article><article class="tile"><div class="ico">⌁</div><strong>Voice Control</strong><p>Voice features will be added in a later stage.</p></article><article class="tile"><div class="ico">▣</div><strong>Task Approval</strong><p>Actions will require your approval.</p></article><article class="tile"><div class="ico">◇</div><strong>Personal Workspace</strong><p>A foundation for your tools and projects.</p></article></section>
-<section class="chat"><h3>Talk to J.A.R.V.I.S.</h3><p>Try the demo chat. It does not send your messages to an AI service yet.</p><div class="messages" id="messages" aria-live="polite"><p class="msg"><b>J.A.R.V.I.S.:</b> Interface initialized. What would you like to work on?</p></div><form class="controls" id="chatForm"><input id="userInput" autocomplete="off" placeholder="Type a message..." aria-label="Type a message"><button type="submit">Send</button></form><p class="hint">Demo mode · No API key required · No messages leave this device</p></section><div class="footer">J.A.R.V.I.S. · Built step by step</div></main>
-<script>const form=document.getElementById('chatForm'),input=document.getElementById('userInput'),messages=document.getElementById('messages');form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;const user=document.createElement('p');user.className='msg';const b=document.createElement('b');b.textContent='YOU: ';user.append(b,document.createTextNode(value));messages.append(user);const reply=document.createElement('p');reply.className='msg';const rb=document.createElement('b');rb.textContent='J.A.R.V.I.S.: ';reply.append(rb,document.createTextNode('I received your message. My real AI connection is not configured yet, but this interface is working.'));messages.append(reply);input.value='';messages.scrollTop=messages.scrollHeight;});</script></body></html>
+:root{--bg:#060b14;--panel:#0c1626;--line:#16263d;--text:#e6f1ff;--mute:#7f93ad;--acc:#4fd8ff;--user:#12304a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Roboto,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;background:radial-gradient(900px 400px at 50% -10%,#0b2a45 0,transparent 70%),var(--bg)}
+header{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);padding-top:max(12px,env(safe-area-inset-top))}
+.logo{width:38px;height:38px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;color:var(--acc);font-weight:700}
+.title{flex:1;line-height:1.15}.title b{letter-spacing:.2em;font-size:15px}.title small{display:block;color:var(--mute);font-size:11px;letter-spacing:.12em}
+button{font:inherit;color:inherit;cursor:pointer}
+.ib{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:14px}
+#chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msg{max-width:92%;padding:10px 13px;border-radius:14px;line-height:1.5;font-size:15px;word-wrap:break-word;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--user);border:1px solid #1d4a70;white-space:pre-wrap}
+.msg.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line)}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}
+.msg pre{background:#050a12;border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto;font-size:13px;position:relative}
+.msg code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#0a1424;padding:1px 5px;border-radius:5px}
+.msg pre code{background:none;padding:0}
+.msg ul,.msg ol{margin:4px 0 8px;padding-left:22px}
+.msg h1,.msg h2,.msg h3{margin:8px 0 6px;font-size:16px;color:var(--acc)}
+.tools{display:flex;gap:6px;margin-top:6px}.tools button{background:none;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:12px;color:var(--mute)}
+.hero{margin:auto;text-align:center;color:var(--mute);padding:20px}
+.hero h1{color:var(--text);font-size:24px;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chips button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;color:var(--text)}
+form{display:flex;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+textarea{flex:1;resize:none;max-height:140px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font:inherit;font-size:16px;outline:none}
+textarea:focus{border-color:var(--acc)}
+.send{background:var(--acc);color:#02121c;border:0;border-radius:14px;padding:0 18px;font-weight:700}
+.send:disabled{opacity:.5}
+.mic.on{background:#5b1620;border-color:#ff5a6e}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(92vw,460px);padding:18px}
+dialog::backdrop{background:#000a}
+dialog label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+dialog input,dialog select,dialog textarea{width:100%;background:#050a12;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
+dialog .row{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);animation:p 1s infinite}
+@keyframes p{50%{opacity:.2}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">J</div>
+  <div class="title"><b>Jervi</b><small id="status">PERSONAL AI ASSISTANT</small></div>
+  <button class="ib" id="newBtn" title="New chat">＋ New</button>
+  <button class="ib" id="setBtn" title="Settings">⚙</button>
+</header>
+
+<div id="chat"></div>
+
+<form id="form">
+  <button type="button" class="ib mic" id="mic" title="Voice input">🎤</button>
+  <textarea id="input" rows="1" placeholder="Message Jervi..." enterkeyhint="send"></textarea>
+  <button class="send" id="send" type="submit">Send</button>
+</form>
+
+<dialog id="settings">
+  <h3 style="margin:0 0 4px">Settings</h3>
+  <label>Backend URL (your Cloudflare Worker link)</label>
+  <input id="apiUrl" placeholder="https://jarvis-api.yourname.workers.dev" autocapitalize="off" autocorrect="off">
+  <label>Personality / instructions</label>
+  <textarea id="sysPrompt" rows="4"></textarea>
+  <label>Speak replies aloud</label>
+  <select id="speak"><option value="0">Off</option><option value="1">On</option></select>
+  <div class="row">
+    <button class="ib" id="clearBtn" type="button">Clear history</button>
+    <button class="ib" id="closeBtn" type="button">Cancel</button>
+    <button class="send" id="saveBtn" type="button" style="padding:8px 16px">Save</button>
+  </div>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const chat = $('#chat'), input = $('#input'), sendBtn = $('#send');
+const DEFAULT_SYS = "You are Jervi, a brilliant, warm and concise personal AI assistant. Give accurate, well-structured, genuinely useful answers. Think step by step on hard problems, say so honestly when you are unsure, and never invent facts. Use markdown when it helps.";
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v===null? d : JSON.parse(v);}catch(e){return d} },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let history = store.get('jv_history', []);
+let busy = false, abortCtl = null;
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function inline(s){
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener" style="color:var(--acc)">$1</a>');
+  return s;
+}
+function md(text){
+  const parts = text.split(/```/);
+  return parts.map((p,i)=>{
+    if(i%2===1){ const nl=p.indexOf('\n'); const code = nl>=0? p.slice(nl+1): p; return '<pre><code>'+esc(code.replace(/\n$/,''))+'</code></pre>'; }
+    const lines = p.split('\n'); let out='', list=null;
+    const close=()=>{ if(list){ out+='</'+list+'>'; list=null; } };
+    for(const ln of lines){
+      let m;
+      if((m=ln.match(/^\s*[-*]\s+(.*)/))){ if(list!=='ul'){close(); out+='<ul>'; list='ul';} out+='<li>'+inline(m[1])+'</li>'; }
+      else if((m=ln.match(/^\s*\d+[.)]\s+(.*)/))){ if(list!=='ol'){close(); out+='<ol>'; list='ol';} out+='<li>'+inline(m[1])+'</li>'; }
+      else if((m=ln.match(/^#{1,3}\s+(.*)/))){ close(); out+='<h3>'+inline(m[1])+'</h3>'; }
+      else if(ln.trim()===''){ close(); }
+      else { close(); out+='<p>'+inline(ln)+'</p>'; }
+    }
+    close(); return out;
+  }).join('');
+}
+
+function addMsg(role, text){
+  const d = document.createElement('div');
+  d.className = 'msg ' + (role==='user'?'user':'bot');
+  if(role==='user') d.textContent = text; else d.innerHTML = md(text);
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d;
+}
+function addTools(d, text){
+  const t = document.createElement('div'); t.className='tools';
+  const c = document.createElement('button'); c.textContent='Copy';
+  c.onclick = async()=>{ try{ await navigator.clipboard.writeText(text); c.textContent='Copied'; setTimeout(()=>c.textContent='Copy',1200);}catch(e){} };
+  const s = document.createElement('button'); s.textContent='🔊 Read';
+  s.onclick = ()=>speakText(text);
+  t.append(c,s); d.appendChild(t);
+}
+function render(){
+  chat.innerHTML='';
+  if(!history.length){
+    chat.innerHTML = '<div class="hero"><h1>Good day. I\'m ready.</h1><div>Ask me anything.</div><div class="chips">'+
+    ['Explain something simply','Help me write an email','Plan my week','Debug my code'].map(x=>'<button type="button">'+x+'</button>').join('')+'</div></div>';
+    chat.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{input.value=b.textContent+': ';input.focus();});
+    return;
+  }
+  history.forEach(m=>{ const d=addMsg(m.role,m.content); if(m.role!=='user') addTools(d,m.content); });
+}
+
+function speakText(t){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t.replace(/```[\s\S]*?```/g,' code block ').replace(/[*#`_]/g,''));
+  speechSynthesis.speak(u);
+}
+
+async function send(text){
+  const api = (store.get('jv_api','')||'').replace(/\/$/,'');
+  if(!api){ addMsg('bot','⚙ Open **Settings** and paste your backend URL first. See the setup steps I gave you.'); $('#settings').showModal(); return; }
+  if(!history.length) chat.innerHTML='';
+  history.push({role:'user',content:text}); addMsg('user',text);
+  const bubble = addMsg('bot',''); bubble.innerHTML='<span class="dot"></span>';
+  busy = true; sendBtn.textContent='Stop'; $('#status').textContent='THINKING…';
+  abortCtl = new AbortController();
+  let full='';
+  try{
+    const res = await fetch(api, {
+      method:'POST', headers:{'Content-Type':'application/json'}, signal: abortCtl.signal,
+      body: JSON.stringify({ system: store.get('jv_sys', DEFAULT_SYS), messages: history.slice(-30) })
+    });
+    if(!res.ok){ throw new Error('Server said '+res.status+': '+(await res.text()).slice(0,200)); }
+    const reader = res.body.getReader(), dec = new TextDecoder(); let buf='';
+    while(true){
+      const {value, done} = await reader.read(); if(done) break;
+      buf += dec.decode(value,{stream:true});
+      const lines = buf.split('\n'); buf = lines.pop();
+      for(const l of lines){
+        if(!l.startsWith('data:')) continue;
+        const data = l.slice(5).trim(); if(data==='[DONE]') continue;
+        try{ const j = JSON.parse(data); const delta = j.choices?.[0]?.delta?.content; if(delta){ full+=delta; bubble.innerHTML = md(full); chat.scrollTop = chat.scrollHeight; } }catch(e){}
+      }
+    }
+    if(!full) full = '(No response received.)';
+    bubble.innerHTML = md(full); addTools(bubble, full);
+    history.push({role:'assistant',content:full}); store.set('jv_history', history);
+    if(store.get('jv_speak',0)) speakText(full);
+  }catch(e){
+    if(e.name==='AbortError'){ if(full){ history.push({role:'assistant',content:full}); store.set('jv_history',history);} else { history.pop(); } }
+    else { bubble.innerHTML = md('⚠ '+e.message); history.pop(); }
+  }
+  busy=false; abortCtl=null; sendBtn.textContent='Send'; $('#status').textContent='PERSONAL AI ASSISTANT';
+}
+
+$('#form').addEventListener('submit', e=>{
+  e.preventDefault();
+  if(busy){ abortCtl && abortCtl.abort(); return; }
+  const t = input.value.trim(); if(!t) return;
+  input.value=''; input.style.height='auto'; send(t);
+});
+input.addEventListener('input',()=>{ input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,140)+'px'; });
+$('#newBtn').onclick = ()=>{ if(busy) return; history=[]; store.set('jv_history',[]); render(); };
+
+// Settings
+const dlg = $('#settings');
+$('#setBtn').onclick = ()=>{ $('#apiUrl').value=store.get('jv_api',''); $('#sysPrompt').value=store.get('jv_sys',DEFAULT_SYS); $('#speak').value=String(store.get('jv_speak',0)); dlg.showModal(); };
+$('#closeBtn').onclick = ()=>dlg.close();
+$('#saveBtn').onclick = ()=>{ store.set('jv_api',$('#apiUrl').value.trim()); store.set('jv_sys',$('#sysPrompt').value.trim()||DEFAULT_SYS); store.set('jv_speak',Number($('#speak').value)); dlg.close(); };
+$('#clearBtn').onclick = ()=>{ history=[]; store.set('jv_history',[]); render(); dlg.close(); };
+
+// Voice input
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = $('#mic');
+if(!SR){ mic.style.display='none'; } else {
+  const rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = true; let on=false;
+  rec.onresult = e=>{ input.value = Array.from(e.results).map(r=>r[0].transcript).join(''); input.dispatchEvent(new Event('input')); };
+  rec.onend = ()=>{ on=false; mic.classList.remove('on'); };
+  mic.onclick = ()=>{ if(on){ rec.stop(); } else { try{ rec.start(); on=true; mic.classList.add('on'); }catch(e){} } };
+}
+
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+render();
+</script>
+</body>
+</html>
